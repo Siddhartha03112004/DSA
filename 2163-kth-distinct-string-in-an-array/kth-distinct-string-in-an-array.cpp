@@ -1,20 +1,18 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        unordered_map<string, int> mpp;
+        map<string, int> mpp;
 
-        // Count frequency of each string
-        for(string s : arr) {
-            mpp[s]++;
+        for(string ch : arr) {
+            mpp[ch]++;
         }
 
-        // Find kth distinct string in original order
-        for(string s : arr) {
-            if(mpp[s] == 1) {
+        for(string ch : arr) {
+            if(mpp[ch] == 1) {
                 k--;
 
                 if(k == 0) {
-                    return s;
+                    return ch;
                 }
             }
         }
